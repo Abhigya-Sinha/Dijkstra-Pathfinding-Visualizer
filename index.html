@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GridPath Studio — Pathfinding Visualizer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>GridPath Studio</h1>
+      <p class="subtitle">Final Year CSE Project • HTML5 Canvas, CSS3 &amp; Vanilla JS</p>
+    </div>
+    <div class="metrics" id="metrics">
+      <span>Algorithm: <strong id="mAlgo">A* (Manhattan)</strong></span>
+      <span>Visited: <strong id="mVisited">0</strong></span>
+      <span>Path Cost: <strong id="mCost">0</strong></span>
+      <span>Time: <strong id="mTime">0.00 ms</strong></span>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <aside class="controls">
+      <section class="control-group">
+        <label for="algoSelect">Algorithm</label>
+        <select id="algoSelect">
+          <option value="astar">A* Search</option>
+          <option value="dijkstra">Dijkstra's Algorithm</option>
+        </select>
+      </section>
+
+      <section class="control-group">
+        <label for="heuristicSelect">Heuristic (A*)</label>
+        <select id="heuristicSelect">
+          <option value="manhattan">Manhattan Distance</option>
+          <option value="euclidean">Euclidean Distance</option>
+        </select>
+      </section>
+
+      <section class="control-group">
+        <label>Brush Tool</label>
+        <div class="btn-grid" id="brushGroup">
+          <button type="button" class="btn active" data-brush="wall">Wall</button>
+          <button type="button" class="btn" data-brush="weight">Weight (5x)</button>
+          <button type="button" class="btn" data-brush="start">Start</button>
+          <button type="button" class="btn" data-brush="end">End</button>
+          <button type="button" class="btn" data-brush="erase">Erase</button>
+        </div>
+      </section>
+
+      <section class="control-group">
+        <label for="speedRange">Speed (<span id="speedLabel">15</span> ms/step)</label>
+        <input type="range" id="speedRange" min="1" max="80" value="15" />
+      </section>
+
+      <section class="control-group">
+        <label>Simulation &amp; Grid</label>
+        <div class="btn-grid">
+          <button type="button" class="btn primary" id="runBtn">Run Search</button>
+          <button type="button" class="btn" id="stepBtn">Step</button>
+          <button type="button" class="btn" id="mazeBtn">Random Maze</button>
+          <button type="button" class="btn" id="clearPathBtn">Clear Path</button>
+          <button type="button" class="btn danger" id="resetGridBtn">Reset Grid</button>
+          <button type="button" class="btn" id="saveBtn">Save Layout</button>
+        </div>
+      </section>
+
+      <section class="legend">
+        <div><span class="swatch start"></span> Start</div>
+        <div><span class="swatch end"></span> Target</div>
+        <div><span class="swatch wall"></span> Obstacle</div>
+        <div><span class="swatch weight"></span> Heavy Cost</div>
+        <div><span class="swatch visited"></span> Explored</div>
+        <div><span class="swatch path"></span> Shortest Path</div>
+      </section>
+    </aside>
+
+    <section class="canvas-panel">
+      <canvas id="gridCanvas" width="760" height="520"></canvas>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
